@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explore Maroc</title>
+<meta name="description" content="Explore Maroc: find activities, stays and trips across Morocco. Compare prices from booking sites in one view.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F5F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F2;--sf:#FFFFFF;--sf2:#EFEDE8;--ink:#1B1A18;--ink2:#3D3A36;--mu:#6E6961;--ln:#E5E2DC;--ln2:#CFCBC3;--ac:#8B5E3C;--sh:0 1px 2px rgba(28,25,20,.04),0 8px 24px rgba(28,25,20,.06);--f:'Inter',system-ui,-apple-system,sans-serif;--h:'Newsreader',Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--sf:#1B1A18;--sf2:#23211D;--ink:#F1EFEA;--ink2:#D8D4CC;--mu:#A09B92;--ln:#2C2A26;--ln2:#3B3833;--ac:#C08A62;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#121211;--sf:#1B1A18;--sf2:#23211D;--ink:#F1EFEA;--ink2:#D8D4CC;--mu:#A09B92;--ln:#2C2A26;--ln2:#3B3833;--ac:#C08A62;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font-family:var(--f);color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:480px;margin:0 auto;padding:16px 16px 108px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.app[data-s="1"]{--ac:#A0773A}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px;color:#fff;background-color:#2A2622;background-size:cover;background-position:center}
+.hero.plain{background:#201F1C;color:#F4F2EE}
+.hero .kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.hero h1{font:600 30px/1.12 var(--h);margin:8px 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.86;font-size:13.5px;max-width:34ch}
+.sb{display:flex;gap:10px;align-items:center;background:var(--sf);color:var(--ink);border-radius:13px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.16);margin-top:16px}
+.sb .i{color:var(--mu);width:17px;height:17px}
+.sb input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:14px;outline:none}
+.live{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu);margin-top:14px}
+.live i{width:6px;height:6px;border-radius:50%;background:#6E9A7E;box-shadow:0 0 0 3px rgba(110,154,126,.18);flex:none}
+.sm{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-top:14px}
+.sm .icw{width:34px;height:34px;border-radius:10px;background:var(--sf2);display:grid;place-items:center;color:var(--ink2);flex:none}
+.sm b{font-weight:600}
+.sw{position:relative;width:44px;height:26px;border-radius:99px;background:var(--ln2);border:0;cursor:pointer;transition:background .2s;flex:none;padding:0}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw.on{background:var(--ac)}.sw.on::after{left:21px}
+.mt{color:var(--mu);font-size:12.5px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px}
+.sh h2{font:600 20px/1.2 var(--h);margin:0;letter-spacing:-.01em}
+.sh a{color:var(--ink2);font-weight:600;font-size:12.5px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px}
+.row{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;align-items:center}.row::-webkit-scrollbar{display:none}
+.row .mt{flex:none;margin-right:2px}
+.ch{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ln);background:var(--sf);color:var(--ink2);padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.ch.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ch .i{width:13px;height:13px}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ci{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 2px 10px;text-align:center;font-size:11px;font-weight:500;color:var(--ink2);cursor:pointer;display:grid;gap:7px;justify-items:center}
+.ci .i{width:22px;height:22px;stroke-width:1.5;color:var(--ink)}
+.th{position:relative;display:block;color:#fff;overflow:hidden;background:var(--sf2)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bc{flex:none;width:214px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden;cursor:pointer}
+.bc .th{height:132px}
+.bd{padding:12px 12px 14px}
+.bc b{display:block;font-size:14px;line-height:1.3;height:36.5px;overflow:hidden;font-weight:600}
+.pr{font-weight:600;margin-top:6px;font-size:14.5px}
+.pr small{color:var(--mu);font-weight:400;font-size:12px}
+.pl{position:absolute;left:10px;bottom:10px;background:rgba(16,14,12,.55);backdrop-filter:blur(8px);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:4px 9px;border-radius:99px}
+.rate{display:inline-flex;align-items:center;gap:4px}
+.rate .i{width:12px;height:12px;stroke:none}
+.hb{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1B1A18;cursor:pointer;display:grid;place-items:center;padding:0}
+.hb .i{width:17px;height:17px}
+.th .hb,.dh .hb{position:absolute;top:10px;right:10px;z-index:2}
+.lc{position:relative;display:flex;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:10px;margin-bottom:10px;cursor:pointer}
+.lc .th{width:92px;height:92px;border-radius:12px;flex:none}
+.lc .tx{flex:1;min-width:0}
+.lc b{display:block;padding-right:34px;line-height:1.3;font-weight:600;font-size:14.5px}
+.lc .hb{position:absolute;top:6px;right:6px;background:none;color:var(--mu)}
+.lc .hb.sav{color:var(--ac)}
+.lc .src{margin-right:40px}
+.src{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:4px 8px;border-radius:6px;background:var(--sf2);color:var(--ink2)}
+.lc .add{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);display:grid;place-items:center;padding:0}
+.lc .add .i{width:16px;height:16px}
+.cc{position:relative;flex:none;width:146px;height:196px;border-radius:18px;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;overflow:hidden;background-size:cover;background-position:center}
+.cc b{font:600 20px/1.15 var(--h)}
+.cc small{opacity:.85;font-size:12px}
+.dh{position:relative;height:300px;margin:-16px -16px 0;color:#fff;overflow:hidden;background:var(--sf2)}
+.dh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dh::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,10,8,.42),rgba(12,10,8,0) 32%)}
+.dh .bk{left:14px;right:auto;top:14px}.dh .hb{top:14px;right:14px}
+.hb.bk{background:rgba(255,255,255,.92)}
+.pc{font-size:10.5px;color:var(--mu);text-align:right;margin-top:8px}
+.dtl{font:600 28px/1.15 var(--h);margin:10px 0 6px;letter-spacing:-.01em}
+.desc{margin:10px 0 16px;color:var(--ink2)}
+.lrate{margin-top:2px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.fc span{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.07em}
+.fc span .i{width:13px;height:13px;stroke-width:1.8}
+.fc b{font-size:14px;font-weight:600;display:block;margin-top:5px}
+.cp{display:flex;align-items:center;gap:10px;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-bottom:8px}
+.cp .nm{flex:1;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bs{background:var(--ink);color:var(--bg);font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+.bt{background:var(--sf2);color:var(--ink);border:1px solid var(--ln);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bt .i{width:13px;height:13px}
+.map{position:relative;height:136px;border-radius:16px;border:1px solid var(--ln);display:grid;place-items:center;background:linear-gradient(var(--ln) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/26px 26px,var(--sf2)}
+.mp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--sf);border:1px solid var(--ln);padding:6px 12px;border-radius:99px;color:var(--ink)}
+.mp .i{width:14px;height:14px}
+.ti{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.tth{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none;display:block}
+.tth.ph{display:grid;place-items:center;background:var(--sf2);color:var(--mu)}
+.tth.ph .i{width:17px;height:17px}
+.ti time{font-weight:600;color:var(--mu);width:42px;font-size:12.5px;flex:none;font-variant-numeric:tabular-nums}
+.ti b{flex:1;font-weight:600;font-size:14px}
+.x{border:0;background:none;color:var(--mu);padding:4px;display:grid;place-items:center}
+.x .i{width:16px;height:16px}
+.empty{text-align:center;color:var(--mu);padding:34px 0}
+.empty>.i{width:30px;height:30px;stroke-width:1.4;display:block;margin:0 auto 10px;color:var(--ln2)}
+.empty p{margin:0 0 6px}
+.empty a{color:var(--ink);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--ln);z-index:5}
+.nb{flex:1;border:0;background:none;color:var(--mu);font-size:10.5px;font-weight:600;letter-spacing:.02em;display:grid;gap:3px;justify-items:center;cursor:pointer;padding:6px 0}
+.nb .i{width:21px;height:21px;stroke-width:1.6}
+.nb.on{color:var(--ink)}
+.bn{flex:1;border:0;border-radius:13px;padding:13px;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bn .i{width:16px;height:16px}
+.bn.alt{flex:0 0 38%;background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
+.ts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:12.5px;font-weight:500;z-index:9;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}.ts.on{opacity:1}
+.cr{margin-top:30px;border-top:1px solid var(--ln);padding-top:14px;color:var(--mu);font-size:11.5px}
+.cr summary{cursor:pointer;font-weight:600}
+.cr ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
+.cr li{line-height:1.45}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3l-1.4-1.3C5.9 14.7 3 12.1 3 8.9 3 6.2 5.1 4.2 7.7 4.2c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.7 2 4.7 4.7 0 3.2-2.9 5.8-7.6 10.1z"/></symbol>
+<symbol id="i-heart-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 20.3l-1.4-1.3C5.9 14.7 3 12.1 3 8.9 3 6.2 5.1 4.2 7.7 4.2c1.5 0 2.9.7 3.8 1.8.9-1.1 2.3-1.8 3.8-1.8 2.6 0 4.7 2 4.7 4.7 0 3.2-2.9 5.8-7.6 10.1z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3.4l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.9z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+<symbol id="i-beach" viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z"/><path d="M12 12v6.5a2.2 2.2 0 0 0 4.4 0"/><path d="M3 21h18"/></symbol>
+<symbol id="i-medina" viewBox="0 0 24 24"><path d="M5 21V10.5a7 7 0 0 1 14 0V21"/><path d="M3 21h18"/><path d="M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21"/></symbol>
+<symbol id="i-nature" viewBox="0 0 24 24"><path d="M3 19l6-10 4 6.5 2.2-3 5.8 6.5z"/><circle cx="17.5" cy="6.5" r="2"/></symbol>
+<symbol id="i-dining" viewBox="0 0 24 24"><path d="M7 3v6.5a2.2 2.2 0 0 0 4.4 0V3M9.2 3v18"/><path d="M16.5 21V3c2.2 1.6 3.3 4.3 3.3 7.2 0 2.6-1.2 4.3-3.3 4.9"/></symbol>
+<symbol id="i-night" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V5.5h6V8M9 12.5v3.5M15 12.5v3.5"/></symbol>
+<symbol id="i-adv" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6.5a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6H16"/></symbol>
+<symbol id="i-wel" viewBox="0 0 24 24"><path d="M12 20.5c-4.5 0-8-3.2-8-7.3 4.5 0 8 3.2 8 7.3zM12 20.5c4.5 0 8-3.2 8-7.3-4.5 0-8 3.2-8 7.3z"/><path d="M12 20.5c-1.2-2.8-1.2-6.4 0-9.5 1.2 3.1 1.2 6.7 0 9.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3 1.8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.9a3.4 3.4 0 0 1 0 6.2M17.5 14.6a6 6 0 0 1 3.7 5.4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8-9 9z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9.5 7H17v7.5"/></symbol>
+</defs></svg>
+<div class="app" id="a"><div id="m"></div></div>
+<div class="bar" id="nv"></div><div class="ts" id="ts"></div>
+<script>
+const IC=(n,cls='')=>`<svg class="i${cls?' '+cls:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const CITY={mk:['Marrakech','city-marrakech'],cs:['Casablanca','city-casablanca'],ag:['Agadir','city-agadir'],tg:['Tangier','city-tangier'],es:['Essaouira','city-essaouira']};
+const CAT={bch:['Beaches','beach'],med:['Medinas','medina'],nat:['Nature','nature'],din:['Dining','dining'],nig:['Nightlife','night'],get:['Getaways','bag'],adv:['Adventure','adv'],wel:['Wellness','wel']};
+const SUM={beach:['Top beaches & watersports'],cool:['Cool escapes'],road:['Road trips & sunset spots'],budget:['Budget-friendly outdoors']};
+const KW={bch:'beach beaches surf kite swim sea',med:'medina souk mosque palace culture',nat:'nature hike valley waterfall mountain',din:'food eat dinner lunch restaurant tea',nig:'night nightlife party club lounge bar',get:'getaway stay riad hotel resort',adv:'quad adventure desert',wel:'spa hammam relax wellness'};
+const SLOTS=['09:00','11:30','13:00','15:30','18:30','20:30'];
+const PH=[["bahia","Val Traveler","CC BY-SA 4.0","Bahia Palace large court.jpg"],["quad","Miapaterson","CC BY-SA 4.0","Demi journée Balade Quad à la Palmeraie de Marrakech.jpg"],["riad","Khadija31","CC BY-SA 4.0","Ein Aufenthalt in Riad in Marrakesch.jpg"],["ourika","Anton Zelenov","CC BY-SA 3.0","Ourika river.jpg"],["ain-diab","Patrick Nouhailler","CC BY-SA 3.0","Boulevard de la Corniche, Dar-el-Beida, Morocco - panoramio (18).jpg"],["hassan","Milamber's portfolio","CC BY 2.0","Sunshine on mosque Hassan II in Casablanca, Morocco - Flickr - Milamber's portfolio.jpg"],["dining","Francesc Fort","CC BY-SA 4.0","Restaurant Balansiya - interior.jpg"],["rooftop","Marrakechriads","CC BY-SA 3.0","Riad Cinnamon roof terrace at night.jpg"],["paradise","Younes GOUSSYRA","CC BY-SA 4.0","Paradise valley Souss Idaoutanane.jpg"],["surf","Hassan Ingram","CC BY-SA 3.0","Taghazout Surf.jpg"],["agadir","Ideophagous","CC0","Plage d'Agadir - from Dunes d'Or hotel 1.jpg"],["cap","Ahmed.magdy","CC BY-SA 4.0","Phare Cap Spartel ,Tangier lighthouse.jpg"],["hafa","Ideophagous","CC BY-SA 4.0","Café Hafa, Tangier (48169).jpg"],["kite","Nomadz","CC BY-SA 3.0","Kitesurf-Dakhla-Morocco (3).JPG"],["port","DimiTalen","CC0","Fishing boats in the port of Essaouira, 2008.jpg"],["hammam","Sailko","CC BY-SA 3.0","Turkish Bath, interior 01.JPG"],["hero","Merzougaloisirs","CC BY-SA 4.0","Cavalier de chameaux au passage dans une dune de sable au Maroc.jpg"],["city-marrakech","Lionel Leo","CC BY-SA 3.0","Bahia Palace Marrakech Front Courtyard 2009 LL.JPG"],["city-casablanca","Walaadari","CC BY-SA 4.0","Maroc, Mosquée Hassan 2, Grand Casablanca 2.jpg"],["city-agadir","Camping Aourir","CC BY 2.0","Pictures from and around Agadir (33392674005).png"],["city-tangier","Diego Delso","CC BY-SA 4.0","Faro del cabo Espartel, Marruecos, 2015-12-11, DD 02.JPG"],["city-essaouira","Alex Proimos","CC BY 2.0","At the Beach in Essaouira (4263501838).jpg"]];
+const CR=Object.fromEntries(PH.map(p=>[p[0],{a:p[1],l:p[2],t:p[3]}]));
+const E=[
+[1,'Bahia Palace & Souk Walk','mk','med','3h','Mar–May, Sep–Nov',4.7,'bahia','solo couple family','wt','','Painted ceilings at Bahia, then a guided wander through the spice souks.',[['GetYourGuide',220],['Viator',245],['TripAdvisor',210]]],
+[2,'Sunset Quad Biking, Palmeraie','mk','adv','2.5h','Year-round',4.6,'quad','friends couple','t','road','Dust, dunes and a golden-hour finish among the palms.',[['GetYourGuide',420],['Viator',450],['Airbnb Experiences',399]]],
+[3,'Riad Yasmine Rooftop Stay','mk','get','2 nights','Year-round',4.8,'riad','couple family','wh','','A hidden courtyard riad with rooftop breakfast.',[['Booking.com',820],['Airbnb',760],['Agoda',845]]],
+[4,'Ourika Valley Waterfalls','mk','nat','8h','May–Sep',4.6,'ourika','family friends','h','cool','Escape the heat: Atlas villages, cascades and tagine by the river.',[['GetYourGuide',300],['Viator',320],['TripAdvisor',290]]],
+[5,'Ain Diab Beach Club Day','cs','bch','4h','Jun–Sep',4.4,'ain-diab','friends couple','t','beach','Sunbeds, sea breeze and DJ sets on the Corniche.',[['GetYourGuide',280],['Viator',300],['TripAdvisor',265]]],
+[6,'Hassan II Mosque Visit','cs','med','1.5h','Year-round',4.8,'hassan','solo couple family','','','Step inside one of the world’s largest mosques, right on the Atlantic.',[['GetYourGuide',140],['Viator',150],['TripAdvisor',130]]],
+[7,'Dinner & Jazz, Old Medina','cs','din','3h','Year-round',4.5,'dining','couple friends','t','','Candlelit courtyard dining with live piano and jazz.',[['TripAdvisor',480],['GetYourGuide',450]]],
+[8,'Rooftop Sunset Lounge Night','cs','nig','4h','Year-round',4.3,'rooftop','friends couple','','road','Cocktails with a skyline view, then late sets till midnight.',[['Viator',380],['GetYourGuide',400]]],
+[9,'Paradise Valley Hike & Swim','ag','nat','6h','Apr–Oct',4.7,'paradise','family friends','h','cool','Natural rock pools and palm groves a short drive from the coast.',[['GetYourGuide',260],['Viator',290],['TripAdvisor',250]]],
+[10,'Taghazout Surf Lesson','ag','bch','3h','Year-round',4.8,'surf','solo friends couple','t','beach','Beginner-friendly waves, board and wetsuit included.',[['GetYourGuide',350],['Viator',380],['Airbnb Experiences',330]]],
+[11,'Beachfront Resort Weekend','ag','get','2 nights','Year-round',4.5,'agadir','family couple','w','beach','Pool, promenade and sea views.',[['Booking.com',950],['Agoda',990],['Expedia',1020]]],
+[12,'Cap Spartel & Kasbah Day','tg','med','4h','Apr–Jun',4.6,'cap','solo couple family','wh','road','Where the Atlantic meets the Mediterranean, plus the old kasbah.',[['GetYourGuide',200],['Viator',230],['TripAdvisor',190]]],
+[13,'Café Hafa Sunset Tea','tg','din','1.5h','Year-round',4.5,'hafa','solo couple friends','h','budget','Mint tea on cliffside terraces facing Spain.',[['Google Maps',30],['TripAdvisor',45]]],
+[14,'Essaouira Kitesurf Session','es','bch','3h','Apr–Sep',4.7,'kite','solo friends','t','beach','Steady trade winds make this a world-famous spot.',[['GetYourGuide',400],['Viator',430],['Airbnb Experiences',380]]],
+[15,'Port Fish Grill & Ramparts','es','din','2h','Year-round',4.8,'port','couple family','h','budget','Pick your catch at the harbour, grilled on the spot.',[['TripAdvisor',120],['GetYourGuide',150]]],
+[16,'Hammam & Spa Ritual','mk','wel','2h','Year-round',4.7,'hammam','solo couple','w','','Black soap, steam and argan oil in a tiled traditional hammam.',[['GetYourGuide',350],['Viator',380],['Booking.com',330]]]];
+const X=E.map(a=>{const o=[...a[12]].sort((p,q)=>p[1]-q[1]);return{id:a[0],n:a[1],c:a[2],k:a[3],d:a[4],s:a[5],r:a[6],img:a[7],g:a[8],f:a[9],m:a[10],x:a[11],o,p:o[0][1]}});
+const S={v:'home',city:'all',cat:'all',grp:'all',bud:0,sum:0,f:'',sort:'rec',q:'',t:'',exp:1,prev:'home',day:0,saved:new Set([2,10]),
+trip:[[{t:'10:00',l:'Bahia Palace & Souk Walk',img:'bahia',id:1},{t:'13:00',l:'Lunch in the medina'},{t:'15:00',l:'Medina walk'},{t:'18:30',l:'Sunset Quad Biking',img:'quad',id:2}],[],[]]};
+const $=s=>document.querySelector(s),cap=s=>s[0].toUpperCase()+s.slice(1),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const img=slug=>`photos/${slug}.jpg`,u=x=>x.k=='get'?'/ night':'/ person';
+const heroBg=slug=>`style="background-image:linear-gradient(180deg,rgba(18,15,12,.44),rgba(18,15,12,.54) 45%,rgba(18,15,12,.84)),url('${img(slug)}')"`;
+const rate=x=>`<span class="rate">${IC('star')}${x.r}</span>`;
+const heart=id=>{const on=S.saved.has(id);return `<button class="hb${on?' sav':''}" data-i="${id}" aria-label="${on?'Remove from saved':'Save'}" aria-pressed="${on}" onclick="sv(event,${id})">${IC(on?'heart-f':'heart')}</button>`};
+const bc=x=>`<div class="bc" role="button" tabindex="0" onclick="op(${x.id})"><div class="th"><img src="${img(x.img)}" alt="${esc(x.n)}" loading="lazy">${heart(x.id)}<span class="pl">${CITY[x.c][0]}</span></div><div class="bd"><b>${x.n}</b><div class="mt">${rate(x)} · ${x.d}</div><div class="pr">${x.p} MAD <small>${u(x)}</small></div></div></div>`;
+const lc=x=>`<div class="lc" role="button" tabindex="0" onclick="op(${x.id})"><div class="th"><img src="${img(x.img)}" alt="" loading="lazy"></div><div class="tx"><b>${x.n}</b><div class="mt">${CITY[x.c][0]} · ${CAT[x.k][0]} · ${x.d}</div><div class="mt">${rate(x)} · ${x.o.length} sources</div><div class="pr">From ${x.p} MAD <small>${u(x)}</small></div><span class="src">Best on ${x.o[0][0]}</span></div>${heart(x.id)}<button class="add" title="Add to Day ${S.day+1}" aria-label="Add ${esc(x.n)} to Day ${S.day+1}" onclick="addT(${x.id},event)">${IC('plus')}</button></div>`;
+const cc=c=>`<div class="cc" role="button" tabindex="0" style="background-image:linear-gradient(180deg,rgba(15,13,10,.04) 30%,rgba(15,13,10,.8)),url('${img(CITY[c][1])}')" onclick="fx({city:'${c}'})"><b>${CITY[c][0]}</b><small>${X.filter(x=>x.c==c).length} activities</small></div>`;
+const sec=(t,i,more)=>`<div class="sh"><h2>${t}</h2>${more?`<a onclick="${more}">See all</a>`:''}</div><div class="row">${i}</div>`;
+const ch=(l,k,v,on)=>{const is=on===undefined?S[k]===v:on;return `<button class="ch ${is?'on':''}" aria-pressed="${is}" onclick='S.${k}=${JSON.stringify(v)};render()'>${l}</button>`};
+function home(){return `<div class="hero" ${heroBg('hero')}><div class="kicker">${S.sum?'Summer in Morocco':'Explore Maroc'}</div><h1>What can I do in Morocco?</h1><p>${S.sum?'Beaches, cool escapes and sunset drives, picked for the heat.':'Beaches, medinas, nature and nights out, all in one place.'}</p><div class="sb">${IC('search')}<input enterkeyhint="search" placeholder="Try “cheap food for a family”" onkeydown="if(event.key==='Enter')go(this.value)"></div></div>
+<div class="live"><i></i>Live prices from Booking.com, Airbnb, GetYourGuide, Viator +6 sites · synced 2 min ago</div>
+<div class="sm"><span class="icw">${IC('sun')}</span><div style="flex:1"><b>Summer mode</b><div class="mt">Show summer-ready picks first</div></div><button class="sw ${S.sum?'on':''}" role="switch" aria-checked="${!!S.sum}" aria-label="Summer mode" onclick="S.sum=S.sum?0:1;render()"></button></div>
+<div class="sh"><h2>Quick picks</h2></div><div class="cg">${Object.entries(CAT).map(([k,v])=>`<div class="ci" role="button" tabindex="0" onclick="fx({cat:'${k}'})">${IC(v[1])}<span>${v[0]}</span></div>`).join('')}</div>
+${S.sum?Object.entries(SUM).map(([k,v])=>sec(v[0],X.filter(x=>x.m==k).map(bc).join(''))).join(''):sec('Weekend getaways',X.filter(x=>x.f.includes('w')).map(bc).join(''),"fx({f:'w'})")+sec('Hidden gems',X.filter(x=>x.f.includes('h')).map(bc).join(''),"fx({f:'h'})")}
+${sec('Trending destinations',Object.keys(CITY).map(cc).join(''))}`}
+function list(){const t=S.t.toLowerCase().split(/\W+/).filter(w=>w.length>2);const r=X.filter(x=>(S.city=='all'||x.c==S.city)&&(S.cat=='all'||x.k==S.cat)&&(S.grp=='all'||x.g.includes(S.grp))&&(!S.bud||(S.bud==1?x.p<200:S.bud==2?x.p<500:x.p>=500))&&(!S.sum||x.m)&&(!S.f||x.f.includes(S.f))&&(!t.length||t.some(w=>(x.n+' '+x.x+' '+CITY[x.c][0]).toLowerCase().includes(w))));
+if(S.sort=='pr')r.sort((a,b)=>a.p-b.p);else if(S.sort=='rt')r.sort((a,b)=>b.r-a.r||a.p-b.p);return r}
+function ex(){const r=list(),c=S.city!='all'?CITY[S.city]:0;return `<div class="hero" ${heroBg(c?c[1]:'hero')}><div class="kicker">${S.q?'Results for “'+esc(S.q)+'”':'City guide'}</div><h1>${c?c[0]:'All of Morocco'}</h1><p>${r.length} activit${r.length==1?'y':'ies'} · prices compared across sources</p><div class="sb">${IC('search')}<input enterkeyhint="search" value="${esc(S.q)}" placeholder="Search anything…" onkeydown="if(event.key==='Enter')go(this.value)"></div></div>
+<div class="row" style="margin-top:12px">${ch('All Morocco','city','all')}${Object.keys(CITY).map(c=>ch(CITY[c][0],'city',c)).join('')}</div>
+<div class="row">${ch('All','cat','all')}${Object.entries(CAT).map(([k,v])=>ch(v[0],'cat',k)).join('')}</div>
+<div class="row">${S.f?`<button class="ch on" onclick="S.f='';render()">${S.f=='w'?'Weekend':'Hidden gems'} ${IC('close')}</button>`:''}${[['Any budget',0],['< 200 MAD',1],['< 500 MAD',2],['500+ MAD',3]].map(a=>ch(a[0],'bud',a[1])).join('')}${['solo','couple','family','friends'].map(g=>ch(cap(g),'grp',S.grp==g?'all':g,S.grp==g)).join('')}${ch('Summer','sum',S.sum?0:1,S.sum)}</div>
+<div class="row"><span class="mt">Sort</span>${ch('Best match','sort','rec')}${ch('Cheapest','sort','pr')}${ch('Top rated','sort','rt')}</div>
+<div style="margin-top:10px">${r.length?r.map(lc).join(''):`<div class="empty">${IC('compass')}<p>Nothing matches these filters.</p><a onclick="fx({sum:0})">Clear filters</a></div>`}</div>`}
+function dt(){const x=X.find(a=>a.id==S.exp),sim=X.filter(a=>a.id!=x.id&&(a.c==x.c||a.k==x.k)).slice(0,5),cr=CR[x.img];return `<div class="dh"><img src="${img(x.img)}" alt="${esc(x.n)}"><button class="hb bk" aria-label="Back" onclick="back()">${IC('back')}</button>${heart(x.id)}</div>
+<div class="pc">Photo: ${esc(cr.a)} · Wikimedia Commons · ${esc(cr.l)}</div>
+<div><div class="row" style="margin:0;padding:0;gap:6px"><span class="src" style="margin:0">${CITY[x.c][0]}</span><span class="src" style="margin:0">${CAT[x.k][0]}</span></div><h1 class="dtl">${x.n}</h1><div class="mt lrate">${rate(x)} · ${x.o.length} sources compared</div><p class="desc">${x.x}</p>
+<div class="fg"><div class="fc"><span>${IC('tag')}Budget</span><b>From ${x.p} MAD</b></div><div class="fc"><span>${IC('clock')}Duration</span><b>${x.d}</b></div><div class="fc"><span>${IC('sun')}Ideal season</span><b>${x.s}</b></div><div class="fc"><span>${IC('users')}Best for</span><b>${x.g.split(' ').map(cap).join(', ')}</b></div></div>
+<div class="sh"><h2>Compare prices</h2></div>${x.o.map((o,i)=>`<div class="cp"><span class="nm">${o[0]}${i?'':'<span class="bs">Best price</span>'}</span><b>${o[1]} MAD</b><button class="bt" onclick="toast('Opens on ${o[0]} in the full app')">View ${IC('ext')}</button></div>`).join('')}
+<div class="mt">Collected 2 min ago · prices may change on the source site</div>
+<div class="sh"><h2>Location</h2></div><div class="map"><span class="mp">${IC('pin')}${CITY[x.c][0]}, Morocco</span></div>
+<div class="sh"><h2>Similar activities</h2></div><div class="row">${sim.map(bc).join('')}</div></div>`}
+function tripCities(){const cs=[];S.trip.flat().forEach(i=>{if(i.id){const x=X.find(a=>a.id==i.id);if(x&&!cs.includes(x.c))cs.push(x.c)}});return cs}
+function tripTitle(){const cs=tripCities(),n=S.trip.length;const place=!cs.length?'My trip':cs.length==1?CITY[cs[0]][0]:cs.length==2?CITY[cs[0]][0]+' & '+CITY[cs[1]][0]:'Morocco';return `${place}, ${n} day${n==1?'':'s'}`}
+function tr(){const d=S.trip[S.day],tot=S.trip.flat().reduce((a,i)=>a+(i.id?X.find(x=>x.id==i.id).p:0),0),cs=tripCities();return `<div class="hero" ${heroBg(cs[0]?CITY[cs[0]][1]:'city-marrakech')}><div class="kicker">Trip planner</div><h1>${tripTitle()}</h1><p>${S.trip.flat().length} stops · activities ≈ ${tot} MAD per person</p></div>
+<div class="row" style="margin-top:12px">${S.trip.map((_,i)=>`<button class="ch ${i==S.day?'on':''}" aria-pressed="${i==S.day}" onclick="S.day=${i};render()">Day ${i+1}</button>`).join('')}<button class="ch" onclick="addDay()">${IC('plus')}Day</button>${S.trip.length>1?`<button class="ch" onclick="rmDay()">Remove Day ${S.day+1}</button>`:''}</div>
+${d.length?d.map((i,n)=>`<div class="ti">${i.img?`<img class="tth" src="${img(i.img)}" alt="" loading="lazy">`:`<span class="tth ph">${IC('pin')}</span>`}<time>${i.t}</time><b>${i.l}</b><button class="x" aria-label="Remove ${esc(i.l)}" onclick="rmStop(${n})">${IC('close')}</button></div>`).join(''):`<div class="empty">${IC('cal')}<p>Nothing planned for this day yet.</p></div>`}
+<button class="bn" style="width:100%;margin-top:6px" onclick="fx({})">${IC('plus')}Find activities</button>`}
+function me(){const s=X.filter(x=>S.saved.has(x.id)),cs=tripCities();return `<div class="hero plain"><div class="kicker">Mon Maroc</div><h1>Your Morocco</h1><p>${s.length} saved · 1 planned trip</p></div>
+<div class="sh"><h2>Planned trips</h2></div><div class="lc" role="button" tabindex="0" onclick="show('tr')"><div class="th"><img src="${img(cs[0]?CITY[cs[0]][1]:'city-marrakech')}" alt="" loading="lazy"></div><div class="tx"><b>${tripTitle()}</b><div class="mt">${S.trip.flat().length} stops planned</div><span class="src">Open planner</span></div></div>
+<div class="sh"><h2>Saved</h2></div>${s.length?s.map(lc).join(''):`<div class="empty">${IC('heart')}<p>Tap the heart on anything you like.</p></div>`}
+<details class="cr"><summary>Photo credits</summary><ul>${PH.map(p=>`<li>${esc(p[3])} — ${esc(p[1])}, ${esc(p[2])}</li>`).join('')}</ul><p style="margin-top:10px">All photos come from Wikimedia Commons and are used under the licenses listed above. Full links are in CREDITS.md.</p></details>`}
+const T=[['home','home','Home'],['ex','compass','Explore'],['tr','cal','Trips'],['me','heart','Mon Maroc']];
+const inDay=(id,d)=>S.trip[d].some(i=>i.id==id);
+function nvr(){$('#nv').innerHTML=S.v=='dt'?`<button class="bn alt" onclick="sv(event,${S.exp})">${IC(S.saved.has(S.exp)?'heart-f':'heart')}${S.saved.has(S.exp)?'Saved':'Save'}</button>${inDay(S.exp,S.day)?`<button class="bn" onclick="show('tr')">${IC('check')}In Day ${S.day+1} · View</button>`:`<button class="bn" onclick="addT(${S.exp})">${IC('plus')}Add to trip</button>`}`:T.map(t=>`<button class="nb ${t[0]==S.v?'on':''}" ${t[0]==S.v?'aria-current="page"':''} onclick="${t[0]=='ex'?"fx({q:''})":`show('${t[0]}')`}">${IC(t[1])}<span>${t[2]}</span></button>`).join('')}
+function render(){$('#a').dataset.s=S.sum?1:0;$('#m').innerHTML=({home,ex,dt,tr,me})[S.v]();nvr()}
+function show(v){S.v=v;scrollTo(0,0);render()}
+function fx(o){Object.assign(S,{city:'all',cat:'all',grp:'all',bud:0,q:'',t:'',f:'',sort:'rec'},o);show('ex')}
+function op(id){if(S.v!='dt')S.prev=S.v;S.exp=id;show('dt')}
+function back(){show(S.prev)}
+function go(v){v=v.trim();Object.assign(S,{city:'all',cat:'all',grp:'all',bud:0,q:v,t:'',f:'',sort:'rec'});const w=v.toLowerCase().split(/\W+/);let hit=0;
+for(const c in CITY)if(w.includes(CITY[c][0].toLowerCase())){S.city=c;hit=1}
+for(const k in KW)if(KW[k].split(' ').some(a=>w.includes(a))){S.cat=k;hit=1}
+['solo','couple','family','friends'].forEach(g=>{if(w.includes(g)||w.includes(g+'s')){S.grp=g;hit=1}});
+if(w.some(a=>/^(cheap|budget|affordable)$/.test(a))){S.bud=1;hit=1}
+if(w.includes('summer')){S.sum=1;hit=1}
+if(w.includes('weekend')){S.f='w';hit=1}
+if(w.some(a=>/^(hidden|gem|gems|secret)$/.test(a))){S.f='h';hit=1}
+if(!hit&&v)S.t=v;show('ex')}
+function sv(e,id){e.stopPropagation();S.saved.has(id)?S.saved.delete(id):S.saved.add(id);const on=S.saved.has(id);document.querySelectorAll('.hb[data-i="'+id+'"]').forEach(b=>{b.innerHTML=IC(on?'heart-f':'heart');b.classList.toggle('sav',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from saved':'Save')});save();toast(on?'Saved to Mon Maroc':'Removed from saved');S.v=='me'?render():nvr()}
+function addT(id,e){if(e)e.stopPropagation();const x=X.find(a=>a.id==id),d=S.trip[S.day];if(d.some(i=>i.id==id)){toast('Already in Day '+(S.day+1));return}
+const used=new Set(d.map(i=>i.t)),t=SLOTS.find(s=>!used.has(s))||'21:30';d.push({t,l:x.n,img:x.img,id});d.sort((a,b)=>a.t.localeCompare(b.t));save();toast('Added to Day '+(S.day+1));if(S.v=='dt')nvr()}
+function addDay(){S.trip.push([]);S.day=S.trip.length-1;save();render()}
+function rmDay(){if(S.trip.length<2)return;const n=S.day;S.trip.splice(S.day,1);S.day=Math.min(S.day,S.trip.length-1);save();toast('Removed Day '+(n+1));render()}
+function rmStop(n){S.trip[S.day].splice(n,1);save();render()}
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+const KEY='explore-maroc-v2';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({saved:[...S.saved],trip:S.trip,day:S.day}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;if(Array.isArray(d.saved))S.saved=new Set(d.saved.filter(id=>X.some(x=>x.id==id)));if(Array.isArray(d.trip)&&d.trip.length&&d.trip.every(Array.isArray))S.trip=d.trip.map(day=>day.filter(i=>i&&typeof i=='object'&&(i.id===undefined||X.some(x=>x.id==i.id))));if(Number.isInteger(d.day)&&d.day>=0&&d.day<S.trip.length)S.day=d.day}catch(e){}}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'){e.preventDefault();e.target.click()}});
+load();render();
+</script>
+</body>
+</html>
